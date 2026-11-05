@@ -46,20 +46,6 @@ export async function HomePage({
             label: t("about.stats.years.label"),
             note: t("about.stats.years.note"),
           },
-          {
-            key: "landmarks",
-            value: 34,
-            suffix: "+",
-            label: t("about.stats.landmarks.label"),
-            note: t("about.stats.landmarks.note"),
-          },
-          {
-            key: "clients",
-            value: 16,
-            suffix: "+",
-            label: t("about.stats.clients.label"),
-            note: t("about.stats.clients.note"),
-          },
         ]}
       />
 
@@ -159,7 +145,8 @@ export async function HomePage({
           </div>
           <div className="mt-12">
             <CredentialsCards
-              items={(["gradeA", "iso9001", "iso45001", "gsa"] as const).map((key) => ({
+              closeLabel={t("common.back")}
+              items={(["iso14001", "iso9001", "iso45001"] as const).map((key) => ({
                 key,
                 title: t(`documents.credentials.${key}.title`),
                 body: t(`documents.credentials.${key}.body`),

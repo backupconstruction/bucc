@@ -73,7 +73,7 @@ export function HomeStats({ items }: { items: Stat[] }) {
 
   return (
     <section ref={ref} className="bg-[#0b0b0b]">
-      <div className="container-wide grid gap-10 py-14 md:grid-cols-3 md:gap-8 md:py-16">
+      <div className={`container-wide grid gap-10 py-14 md:gap-8 md:py-16 ${items.length > 1 ? "md:grid-cols-3" : ""}`}>
         {items.map((stat) => (
           <StatItem key={stat.key} stat={stat} active={active} />
         ))}

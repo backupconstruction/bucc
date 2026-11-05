@@ -14,10 +14,21 @@ export const maxDuration = 60;
 const windowMs = 60 * 60 * 1000;
 const hits = new Map<string, number[]>();
 
+function clientIp(request: Request) {
+  return (
+    request.headers.get("cf-connecting-ip")?.trim() ||
+    request.headers.get("x-real-ip")?.trim() ||
+    request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    ""
+  );
+}
+
 function limited(ip: string) {
+  if (process.env.NODE_ENV === "development" || !ip) return false;
   const now = Date.now();
   const recent = (hits.get(ip) || []).filter((time) => now - time < windowMs);
-  if (recent.length >= 5) {
+  if (recent.length >= 8) {
     hits.set(ip, recent);
     return true;
   }
@@ -49,8 +60,7 @@ async function readAttachments(form: FormData): Promise<ContactEmailAttachment[]
 }
 
 export async function POST(request: Request) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (limited(ip)) {
+  if (limited(clientIp(request))) {
     return NextResponse.json({ error: "rateLimit" }, { status: 429 });
   }
 

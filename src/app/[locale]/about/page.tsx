@@ -47,11 +47,7 @@ export default async function AboutPage({
             <p className="text-muted">{t("about.lead")}</p>
             <p className="mt-4 text-muted">{t("about.body1")}</p>
             <p className="mt-4 text-muted">{t("about.body2")}</p>
-            <div className="mt-8 grid grid-cols-2 gap-3">
-              <div className="bg-gold p-6 text-ink">
-                <p className="display text-4xl">{t("about.statProjects")}</p>
-                <p className="mt-2 text-sm">{t("about.statProjectsLabel")}</p>
-              </div>
+            <div className="mt-8 grid gap-3 sm:max-w-xs">
               <div className="bg-ink p-6 text-white">
                 <p className="display text-4xl">{t("about.statSatisfaction")}</p>
                 <p className="mt-2 text-sm">{t("about.statSatisfactionLabel")}</p>
@@ -62,8 +58,8 @@ export default async function AboutPage({
       </section>
 
       <section className="border-y border-border bg-surface">
-        <div className="container-wide grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
-          {(["years", "landmarks", "clients", "compliant"] as const).map((stat) => (
+        <div className="container-wide grid gap-8 py-10 sm:grid-cols-2">
+          {(["years", "compliant"] as const).map((stat) => (
             <div key={stat}>
               <p className="display text-5xl text-ink dark:text-gold">{t(`about.stats.${stat}.value`)}</p>
               <p className="mt-2 text-sm font-semibold">{t(`about.stats.${stat}.label`)}</p>

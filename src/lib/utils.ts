@@ -99,6 +99,8 @@ export function whatsappHref(value: string) {
 }
 
 export const DOHA_MAP_QUERY = "Doha, Qatar";
+export const BUCC_MAP_EMBED =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3608.087194505005!2d51.415614999999995!3d25.2676521!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e45d90034351cf9%3A0x970a7f33a5e9064d!2z2LTYsdmD2Kkg2KjYp9mDINin2Kgg2YTZhNmF2YLYp9mI2YTYp9iqIEJBQ0sgVVAgQ09OU1RSVUNUSU9O!5e0!3m2!1sen!2sqa!4v1793894959059!5m2!1sen!2sqa";
 
 export function mapsQueryEmbed(query: string) {
   return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=12&output=embed`;
@@ -133,7 +135,7 @@ export function mapsEmbedSrc(raw: string) {
 }
 
 export function mapsEmbedSrcOrDoha(raw: string, address = "") {
-  return mapsEmbedSrc(raw) || mapsQueryEmbed(address.trim() || DOHA_MAP_QUERY);
+  return mapsEmbedSrc(raw) || BUCC_MAP_EMBED || mapsQueryEmbed(address.trim() || DOHA_MAP_QUERY);
 }
 
 export const EXPIRY_SOON_DAYS = 30;

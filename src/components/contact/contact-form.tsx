@@ -60,6 +60,7 @@ export function ContactForm({ locale }: { locale: string; replyEmail?: string })
 
     const data = new FormData(form);
     data.set("locale", locale);
+    data.set("subject", subject);
     data.delete("attachments");
     for (const file of files) data.append("attachments", file);
 
@@ -77,6 +78,7 @@ export function ContactForm({ locale }: { locale: string; replyEmail?: string })
       if (!response.ok) {
         const messages = {
           emailConfig: t("emailConfig"),
+          invalid: t("error"),
           attachmentInvalid: t("attachmentInvalid"),
           attachmentLimit: t("attachmentLimit"),
           attachmentTooLarge: t("attachmentTooLarge"),
@@ -136,7 +138,6 @@ export function ContactForm({ locale }: { locale: string; replyEmail?: string })
           <SelectDropdown
             name="subject"
             label={t("subject")}
-            required
             value={subject}
             onChange={(next) => setSubject(next as (typeof SUBJECTS)[number])}
             triggerClassName={field}

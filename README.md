@@ -45,7 +45,7 @@ Change these before any shared or production use.
 | `AUTH_SECRET` | Signs the admin session cookie |
 | `CONTACT_TO_EMAIL` | Inbox for contact form enquiries (`info@bucc.qa`) |
 | `RESEND_API_KEY` | Resend API key for contact form delivery |
-| `CONTACT_FROM_EMAIL` | From address on a Resend-verified domain |
+| `CONTACT_FROM_EMAIL` | From address on a Resend-verified domain (`noreply@bucc.qa`, not the inbox) |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` | Optional SMTP fallback if Resend is not set |
 | `NEXT_PUBLIC_MAPS_EMBED_URL` | Optional contact map |
 

@@ -55,7 +55,7 @@ export default async function ContactPage({
             className="mt-10 h-80 w-full border-0"
             loading="lazy"
             allowFullScreen
-            referrerPolicy="no-referrer-when-downgrade"
+            referrerPolicy="strict-origin-when-cross-origin"
           />
         </div>
       ) : null}

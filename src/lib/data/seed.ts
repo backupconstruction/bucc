@@ -26,7 +26,8 @@ export const seedStore: CmsStore = {
       en: "Doha, Qatar",
       ar: "الدوحة، قطر",
     },
-    mapEmbedUrl: "",
+    mapEmbedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3608.087194505005!2d51.415614999999995!3d25.2676521!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e45d90034351cf9%3A0x970a7f33a5e9064d!2z2LTYsdmD2Kkg2KjYp9mDINin2Kgg2YTZhNmF2YLYp9mI2YTYp9iqIEJBQ0sgVVAgQ09OU1RSVUNUSU9O!5e0!3m2!1sen!2sqa!4v1793894959059!5m2!1sen!2sqa",
     tiktokUrl: "https://www.tiktok.com/@backup.construction",
     youtubeUrl: "https://www.youtube.com/@BackupConstructionCompany",
     whatsapp: "97450248889",

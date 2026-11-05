@@ -205,9 +205,9 @@
     "title": "Documents",
     "lead": "Company credentials for tenders and due diligence.",
     "credentials": {
-      "gradeA": {
-        "title": "Grade-A License",
-        "body": "Ministry of Municipality & Environment"
+      "iso14001": {
+        "title": "ISO 14001:2015",
+        "body": "Environmental management system"
       },
       "iso9001": {
         "title": "ISO 9001:2015",
@@ -216,10 +216,6 @@
       "iso45001": {
         "title": "ISO 45001:2018",
         "body": "Occupational Health & Safety Compliance"
-      },
-      "gsa": {
-        "title": "GSA Certified Builders",
-        "body": "Gulf Organisation for Research & Development"
       }
     },
     "empty": "Documents will be displayed here once published.",

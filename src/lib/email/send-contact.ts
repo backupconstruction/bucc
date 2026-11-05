@@ -1,4 +1,3 @@
-import nodemailer from "nodemailer";
 import { contactRecipients } from "./contact-routing";
 import {
   contactEmailHtml,
@@ -7,7 +6,8 @@ import {
   type ContactEmailPayload,
 } from "./contact-template";
 
-const DEFAULT_FROM = "Back Up Construction <info@bucc.qa>";
+const DEFAULT_FROM_EMAIL = "noreply@bucc.qa";
+const DEFAULT_FROM = `Back Up Construction <${DEFAULT_FROM_EMAIL}>`;
 const RESEND_TIMEOUT_MS = 15000;
 
 export type ContactEmailErrorCode = "not_configured" | "rejected" | "network";
@@ -22,15 +22,25 @@ export class ContactEmailError extends Error {
   }
 }
 
-function fromAddress() {
+function mailbox(value: string) {
+  const angled = value.match(/<([^>]+)>/);
+  return (angled?.[1] || value).trim().toLowerCase();
+}
+
+function fromAddress(recipients: string[]) {
   const configured = process.env.CONTACT_FROM_EMAIL?.trim();
+  let from = DEFAULT_FROM;
   if (configured && /<[^@\s>]+@[^@\s>]+\.[^@\s>]+>/.test(configured)) {
-    return configured;
+    from = configured;
+  } else if (configured && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(configured)) {
+    from = `Back Up Construction <${configured}>`;
   }
-  if (configured && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(configured)) {
-    return `Back Up Construction <${configured}>`;
+
+  const fromEmail = mailbox(from);
+  if (recipients.some((recipient) => mailbox(recipient) === fromEmail)) {
+    return DEFAULT_FROM;
   }
-  return DEFAULT_FROM;
+  return from;
 }
 
 function resendDetail(body: string) {
@@ -46,6 +56,13 @@ async function sendWithResend(payload: ContactEmailPayload) {
   const key = process.env.RESEND_API_KEY?.trim();
   if (!key) return false;
 
+  const recipients = contactRecipients(payload.subject);
+  const attachments = (payload.attachments || []).map((item) => ({
+    filename: item.filename,
+    content: item.content.toString("base64"),
+    content_type: item.contentType,
+  }));
+
   let response: Response;
   try {
     response = await fetch("https://api.resend.com/emails", {
@@ -55,17 +72,13 @@ async function sendWithResend(payload: ContactEmailPayload) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: fromAddress(),
-        to: contactRecipients(payload.subject),
+        from: fromAddress(recipients),
+        to: recipients,
         reply_to: payload.email,
         subject: contactEmailSubject(payload),
         html: contactEmailHtml(payload),
         text: contactEmailText(payload),
-        attachments: (payload.attachments || []).map((item) => ({
-          filename: item.filename,
-          content: item.content.toString("base64"),
-          content_type: item.contentType,
-        })),
+        ...(attachments.length ? { attachments } : {}),
       }),
       signal: AbortSignal.timeout(RESEND_TIMEOUT_MS),
     });
@@ -88,6 +101,8 @@ async function sendWithSmtp(payload: ContactEmailPayload) {
   if (!host || !user || !pass) return false;
 
   try {
+    const nodemailer = (await import("nodemailer")).default;
+    const recipients = contactRecipients(payload.subject);
     const port = Number(process.env.SMTP_PORT || 587);
     const transporter = nodemailer.createTransport({
       host,
@@ -97,8 +112,8 @@ async function sendWithSmtp(payload: ContactEmailPayload) {
     });
 
     await transporter.sendMail({
-      from: fromAddress(),
-      to: contactRecipients(payload.subject),
+      from: fromAddress(recipients),
+      to: recipients,
       replyTo: `${payload.name} <${payload.email}>`,
       subject: contactEmailSubject(payload),
       html: contactEmailHtml(payload),
