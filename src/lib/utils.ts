@@ -79,9 +79,42 @@ export function readingTime(html: string) {
   return Math.max(1, Math.round(words / 200));
 }
 
+const DEFAULT_SITE_URL =
+  process.env.NODE_ENV === "production" ? "https://www.bucc.qa" : "http://localhost:3000";
+
 export function siteUrl(path = "") {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const base = process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL;
   return `${base.replace(/\/$/, "")}${path}`;
+}
+
+export const BRAND = {
+  en: "Back Up Construction",
+  ar: "باك اب للمقاولات",
+};
+
+/** Replaces earlier spellings of the Arabic company name with the current one. */
+export function normalizeArabicBrand(value: string) {
+  return value
+    .replaceAll("باك أب للمقاولات", BRAND.ar)
+    .replaceAll("باك أب للإنشاءات", BRAND.ar)
+    .replaceAll("باك أب", "باك اب");
+}
+
+/** Drops a trailing "| Company name", because the title template already adds it. */
+export function stripBrandSuffix(title: string) {
+  const parts = title.split("|").map((part) => part.trim());
+  const brands = [BRAND.en, BRAND.ar];
+  while (parts.length > 1 && brands.includes(normalizeArabicBrand(parts[parts.length - 1]))) {
+    parts.pop();
+  }
+  return parts.join(" | ");
+}
+
+export function openGraphBase(locale: string) {
+  return {
+    siteName: localized(BRAND, locale),
+    locale: locale === "ar" ? "ar_QA" : "en_QA",
+  };
 }
 
 export const DEFAULT_SOCIAL = {

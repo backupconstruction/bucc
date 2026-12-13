@@ -9,6 +9,7 @@ import {
   documentAttachments,
   documentExpiry,
   featuredImageUrlFrom,
+  normalizeArabicBrand,
   normalizeGalleryImages,
 } from "@/lib/utils";
 import {
@@ -106,12 +107,38 @@ async function localList<T>(read: (store: Awaited<ReturnType<typeof readStore>>)
 }
 
 function withArabicCompanyName(settings: SiteSettings): SiteSettings {
-  const ar = settings.companyName.ar
-    .replaceAll("باك أب للمقاولات", "باك اب للمقاولات")
-    .replaceAll("باك أب للإنشاءات", "باك اب للمقاولات")
-    .replaceAll("باك أب", "باك اب");
+  const ar = normalizeArabicBrand(settings.companyName.ar);
   if (ar === settings.companyName.ar) return settings;
   return { ...settings, companyName: { ...settings.companyName, ar } };
+}
+
+function arabicBrand<T extends { ar: string }>(value: T): T {
+  return { ...value, ar: normalizeArabicBrand(value.ar) };
+}
+
+// Read-time only. getProjectById and getArticleById stay raw so the dashboard
+// keeps editing exactly what is stored.
+function withProjectBrand(project: Project): Project {
+  return {
+    ...project,
+    title: arabicBrand(project.title),
+    excerpt: arabicBrand(project.excerpt),
+    description: arabicBrand(project.description),
+    seoTitle: arabicBrand(project.seoTitle),
+    seoDescription: arabicBrand(project.seoDescription),
+  };
+}
+
+function withArticleBrand(article: Article): Article {
+  return {
+    ...article,
+    title: arabicBrand(article.title),
+    excerpt: arabicBrand(article.excerpt),
+    content: arabicBrand(article.content),
+    author: arabicBrand(article.author),
+    seoTitle: arabicBrand(article.seoTitle),
+    seoDescription: arabicBrand(article.seoDescription),
+  };
 }
 
 function withSocialDefaults(settings: SiteSettings): SiteSettings {
@@ -206,7 +233,9 @@ export async function getProjects(options?: {
     const remote = await fetchRemoteProjects(Boolean(options?.includeDrafts));
     return remote ?? [];
   }, () => localList((store) => store.projects));
-  let projects = publishedOnly(source, Boolean(options?.includeDrafts)).map(withProjectFeatured);
+  let projects = publishedOnly(source, Boolean(options?.includeDrafts))
+    .map(withProjectFeatured)
+    .map(withProjectBrand);
   if (options?.featured) projects = projects.filter((item) => item.isFeatured);
   const needsCategories =
     (options?.category && options.category !== "all") || Boolean(options?.query?.trim());
@@ -355,7 +384,9 @@ export async function getArticles(options?: {
     const remote = await fetchRemoteArticles(Boolean(options?.includeDrafts));
     return remote ?? [];
   }, () => localList((store) => store.articles));
-  let articles = publishedOnly(source, Boolean(options?.includeDrafts)).map(withArticleImages);
+  let articles = publishedOnly(source, Boolean(options?.includeDrafts))
+    .map(withArticleImages)
+    .map(withArticleBrand);
   const needsCategories =
     (options?.category && options.category !== "all") || Boolean(options?.query?.trim());
   const categories = needsCategories ? await getCategories("article") : [];

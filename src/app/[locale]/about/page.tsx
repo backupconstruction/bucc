@@ -13,8 +13,9 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
   const title = locale === "ar" ? "من نحن" : "About";
-  return { title, alternates: { canonical: `/${locale}/about` } };
+  return { title, description: t("aboutDescription"), alternates: { canonical: `/${locale}/about` } };
 }
 
 const VALUE_KEYS = ["quality", "innovation", "speed", "accuracy"] as const;

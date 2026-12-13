@@ -10,10 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
   for (const locale of locales) {
     for (const path of staticPaths) {
-      entries.push({
-        url: siteUrl(`/${locale}${path}`),
-        lastModified: new Date(),
-      });
+      entries.push({ url: siteUrl(`/${locale}${path}`) });
     }
     for (const project of projects) {
       entries.push({

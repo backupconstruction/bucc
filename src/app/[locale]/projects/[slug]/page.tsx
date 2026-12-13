@@ -6,7 +6,7 @@ import { ProjectGallery } from "@/components/projects/project-gallery";
 import { ProjectCard } from "@/components/projects/project-card";
 import { getAdminSession } from "@/lib/auth/session";
 import { getCategories, getProjectBySlug, getProjects } from "@/lib/cms";
-import { formatDate, localized } from "@/lib/utils";
+import { formatDate, localized, openGraphBase, stripBrandSuffix } from "@/lib/utils";
 
 export async function generateMetadata({
   params,
@@ -17,10 +17,13 @@ export async function generateMetadata({
   const project = await getProjectBySlug(slug, true);
   if (!project) return {};
   return {
-    title: localized(project.seoTitle, locale) || localized(project.title, locale),
+    title: stripBrandSuffix(localized(project.seoTitle, locale)) || localized(project.title, locale),
     description: localized(project.seoDescription, locale) || localized(project.excerpt, locale),
     alternates: { canonical: `/${locale}/projects/${slug}` },
     openGraph: {
+      ...openGraphBase(locale),
+      type: "website",
+      url: `/${locale}/projects/${slug}`,
       images: [project.featuredImageUrl],
     },
   };

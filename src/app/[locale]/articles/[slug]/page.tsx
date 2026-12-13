@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getAdminSession } from "@/lib/auth/session";
 import { getArticleBySlug, getCategories, getRelatedArticles } from "@/lib/cms";
-import { formatDate, localized, siteUrl } from "@/lib/utils";
+import { formatDate, localized, openGraphBase, siteUrl, stripBrandSuffix } from "@/lib/utils";
 
 export async function generateMetadata({
   params,
@@ -16,10 +16,15 @@ export async function generateMetadata({
   const article = await getArticleBySlug(slug, true);
   if (!article) return {};
   return {
-    title: localized(article.seoTitle, locale) || localized(article.title, locale),
+    title: stripBrandSuffix(localized(article.seoTitle, locale)) || localized(article.title, locale),
     description: localized(article.seoDescription, locale) || localized(article.excerpt, locale),
     alternates: { canonical: `/${locale}/articles/${slug}` },
-    openGraph: { images: [article.featuredImageUrl] },
+    openGraph: {
+      ...openGraphBase(locale),
+      type: "article",
+      url: `/${locale}/articles/${slug}`,
+      images: [article.featuredImageUrl],
+    },
   };
 }
 

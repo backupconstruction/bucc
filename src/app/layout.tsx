@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
 import { Providers } from "@/components/providers";
+import { siteUrl } from "@/lib/utils";
 import "./globals.css";
 
 const sans = Inter({
@@ -24,7 +25,7 @@ const arabic = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001"),
+  metadataBase: new URL(siteUrl()),
   title: {
     default: "Back Up Construction",
     template: "%s | Back Up Construction",

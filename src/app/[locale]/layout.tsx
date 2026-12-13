@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -7,12 +8,25 @@ import { Footer } from "@/components/layout/footer";
 import { LocaleAttributes } from "@/components/locale-attributes";
 import { SiteToast } from "@/components/ui/site-toast";
 import { getSettings } from "@/lib/cms";
-import { localized } from "@/lib/utils";
+import { BRAND, localized, openGraphBase } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const brand = localized(BRAND, locale);
+  return {
+    title: { absolute: brand, template: `%s | ${brand}` },
+    openGraph: { ...openGraphBase(locale), type: "website" },
+  };
 }
 
 export default async function LocaleLayout({

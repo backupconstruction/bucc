@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HomePage } from "@/components/home/home-page";
-import { OrganizationJsonLd } from "@/components/seo/json-ld";
+import { SiteJsonLd } from "@/components/seo/json-ld";
 import {
   getArticles,
   getCategories,
@@ -10,7 +10,7 @@ import {
   getSettings,
   getTestimonials,
 } from "@/lib/cms";
-import { localized } from "@/lib/utils";
+import { localized, openGraphBase } from "@/lib/utils";
 
 export async function generateMetadata({
   params,
@@ -19,16 +19,22 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const settings = await getSettings();
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const isArabic = locale === "ar";
+  const title = isArabic ? t("homeTitle") : settings.companyName.en;
+  const description = isArabic
+    ? t("homeDescription")
+    : localized(settings.about, locale) || localized(settings.tagline, locale);
   return {
-    title: {
-      absolute: localized(settings.companyName, locale),
-    },
-    description: localized(settings.about, locale) || localized(settings.tagline, locale),
+    title: { absolute: title },
+    description,
     alternates: { canonical: `/${locale}` },
     openGraph: {
-      title: localized(settings.companyName, locale),
-      description: localized(settings.about, locale) || localized(settings.tagline, locale),
-      locale: locale === "ar" ? "ar_QA" : "en_QA",
+      ...openGraphBase(locale),
+      type: "website",
+      title,
+      description,
+      url: `/${locale}`,
       images: ["/images/villa-compound.jpg"],
     },
   };
@@ -53,7 +59,7 @@ export default async function Page({
 
   return (
     <>
-    <OrganizationJsonLd settings={settings} locale={locale} />
+    <SiteJsonLd settings={settings} locale={locale} />
     <HomePage
       locale={locale}
       settings={settings}
