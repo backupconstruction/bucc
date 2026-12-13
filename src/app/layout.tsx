@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s | Back Up Construction",
   },
   description:
-    "Grade-A civil structural engineering, interior fit-out and industrial maintenance in Doha, Qatar.",
+    "Civil structural engineering, interior fit-out and industrial maintenance in Doha, Qatar.",
   icons: { icon: "/favicon.png" },
 };
 

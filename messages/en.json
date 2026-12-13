@@ -1,7 +1,7 @@
 {
   "meta": {
     "homeTitle": "Back Up Construction | Structural engineering and contracting in Qatar",
-    "homeDescription": "Grade-A civil structural engineering, interior fit-out and industrial maintenance in Doha."
+    "homeDescription": "Civil structural engineering, interior fit-out and industrial maintenance in Doha."
   },
   "nav": {
     "home": "Home",
@@ -70,7 +70,7 @@
       "years": { "value": "05", "label": "Years of rigorous execution", "note": "Established Qatari builder with certified workflows" },
       "landmarks": { "value": "34+", "label": "Completed infrastructure landmarks", "note": "Across commercial, residential and marine developments" },
       "clients": { "value": "16+", "label": "Institutional enterprise clients", "note": "Trusted by government entities and global holdings" },
-      "compliant": { "value": "100%", "label": "Qatari compliant", "note": "Grade-A licensed contractor" }
+      "compliant": { "value": "100%", "label": "Qatari compliant", "note": "Licensed contractor" }
     },
     "values": {
       "quality": { "title": "Quality", "body": "Delivering consistent quality through strict standards, attention to detail and reliable execution." },
@@ -279,12 +279,12 @@
     }
   },
   "footer": {
-    "blurb": "Grade-A civil structural engineering, interior fit-out and large-scale industrial maintenance contractor based in Doha, Qatar. Redefining modern municipal landscapes.",
+    "blurb": "Civil structural engineering, interior fit-out and large-scale industrial maintenance contractor based in Doha, Qatar. Redefining modern municipal landscapes.",
     "company": "Company",
     "services": "Our Services",
     "compliance": "Compliance",
     "getInTouch": "Get in touch",
-    "rights": "© {year} {company}. Licensed Grade-A Qatar Contractor. All Rights Reserved.",
+    "rights": "© {year} {company}. Licensed Qatar Contractor. All Rights Reserved.",
     "broughtToLife": "Brought to life by <name>Qweb Digital</name>",
     "tiktok": "TikTok",
     "youtube": "YouTube",

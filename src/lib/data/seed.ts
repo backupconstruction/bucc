@@ -13,8 +13,8 @@ export const seedStore: CmsStore = {
       ar: "سلامة إنشائية. تنفيذ بلا تنازل.",
     },
     about: {
-      en: "Grade-A civil structural engineering, interior fit-out and industrial maintenance in Doha.",
-      ar: "هندسة مدنية وإنشائية من الدرجة الأولى، وتجهيز داخلي وصيانة صناعية في الدوحة.",
+      en: "Civil structural engineering, interior fit-out and industrial maintenance in Doha.",
+      ar: "هندسة مدنية وإنشائية، وتجهيز داخلي وصيانة صناعية في الدوحة.",
     },
     email: "info@backupconstruction.qa",
     phone: "+974 3377 4448",
