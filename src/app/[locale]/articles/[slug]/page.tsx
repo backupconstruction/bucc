@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { getAdminSession } from "@/lib/auth/session";
 import { getArticleBySlug, getCategories, getRelatedArticles } from "@/lib/cms";
 import { formatDate, localized, openGraphBase, siteUrl, stripBrandSuffix } from "@/lib/utils";
+import { formatArticleContent } from "@/lib/article-format";
 
 export async function generateMetadata({
   params,
@@ -73,7 +74,8 @@ export default async function ArticleDetailPage({
       </div>
       <div
         className="prose-sip mt-10"
-        dangerouslySetInnerHTML={{ __html: localized(article.content, locale) }}
+        dir={locale === "ar" ? "rtl" : "ltr"}
+        dangerouslySetInnerHTML={{ __html: formatArticleContent(localized(article.content, locale)) }}
       />
       <p className="mt-10 text-sm">
         {t("share")}:{" "}

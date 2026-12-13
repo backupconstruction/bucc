@@ -127,32 +127,114 @@ html[lang="ar"] .display {
 }
 
 .prose-sip {
-  max-width: 42rem;
-  line-height: 1.75;
+  max-width: 46rem;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--muted);
+  text-align: start;
+}
+
+.prose-sip > * + * {
+  margin-top: 1.15em;
+}
+
+.prose-sip p {
   color: var(--muted);
 }
 
-.prose-sip h2,
-.prose-sip h3,
-.prose-sip h4 {
+.prose-sip h2 {
   color: var(--foreground);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  margin-top: 1.6em;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-top: 2em;
   margin-bottom: 0.5em;
 }
 
-.prose-sip p + p {
-  margin-top: 1em;
+.prose-sip h3 {
+  color: var(--foreground);
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  margin-top: 1.5em;
+  margin-bottom: 0.35em;
+}
+
+.prose-sip h4 {
+  color: var(--foreground);
+  font-weight: 700;
+  margin-top: 1.4em;
+  margin-bottom: 0.3em;
 }
 
 .prose-sip ul,
 .prose-sip ol {
-  margin: 1em 0 1em 1.2em;
+  margin: 0;
+  padding-inline-start: 1.4em;
 }
 
-.prose-sip li + li {
+.prose-sip ul {
+  list-style: disc;
+}
+
+.prose-sip ol {
+  list-style: decimal;
+}
+
+.prose-sip li {
   margin-top: 0.4em;
+  color: var(--muted);
+}
+
+.prose-sip li::marker {
+  color: var(--gold);
+}
+
+.prose-sip a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose-sip strong {
+  color: var(--foreground);
+}
+
+.prose-sip .article-keywords {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  border-inline-start: 3px solid var(--gold);
+  padding-inline-start: 0.85rem;
+  opacity: 0.85;
+}
+
+.prose-sip .article-highlight {
+  margin-top: 2em;
+  padding: 1.1rem 1.4rem;
+  border-inline-start: 4px solid var(--gold);
+  background: rgba(255, 199, 44, 0.1);
+  border-radius: 0.5rem;
+}
+
+.prose-sip .article-highlight > * + * {
+  margin-top: 1.15em;
+}
+
+.prose-sip .article-highlight h2 {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .prose-sip {
+    font-size: 1rem;
+  }
+  .prose-sip h2 {
+    font-size: 1.35rem;
+  }
+  .prose-sip h3 {
+    font-size: 1.1rem;
+  }
 }
 
 .marquee {
