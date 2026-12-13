@@ -13,7 +13,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const document = await getDocumentBySlug(slug, true);
+  const document = await getDocumentBySlug(slug, Boolean(await getAdminSession()));
   if (!document) return {};
   return {
     title: localized(document.title, locale),

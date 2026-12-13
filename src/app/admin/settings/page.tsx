@@ -1,8 +1,10 @@
 import { getTranslations } from "next-intl/server";
 import { SettingsForm } from "./settings-form";
+import { requireAdmin } from "@/lib/auth/session";
 import { getSettings } from "@/lib/cms";
 
 export default async function AdminSettingsPage() {
+  await requireAdmin();
   const t = await getTranslations("admin");
   const settings = await getSettings();
   return (

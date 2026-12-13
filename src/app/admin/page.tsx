@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
+import { requireAdmin } from "@/lib/auth/session";
 import { getDashboardStats } from "@/lib/cms";
 import { localized } from "@/lib/utils";
 
 export default async function AdminDashboardPage() {
+  await requireAdmin();
   const locale = (await cookies()).get("SIP_LOCALE")?.value === "ar" ? "ar" : "en";
   const t = await getTranslations({ locale, namespace: "admin" });
   const stats = await getDashboardStats();

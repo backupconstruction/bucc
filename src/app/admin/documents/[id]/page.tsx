@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { DocumentForm } from "../_form";
+import { requireAdmin } from "@/lib/auth/session";
 import { getCategories, getDocumentById } from "@/lib/cms";
 
 export default async function EditDocumentPage({
@@ -9,6 +10,7 @@ export default async function EditDocumentPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireAdmin();
   const t = await getTranslations("admin");
   const { id } = await params;
   const [document, categories] = await Promise.all([getDocumentById(id), getCategories("document")]);

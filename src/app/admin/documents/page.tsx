@@ -4,6 +4,7 @@ import { deleteDocumentAction } from "@/app/admin/actions";
 import { ConfirmDelete } from "@/components/admin/confirm-delete";
 import { buttonClass, goldHoverClass } from "@/components/ui/button";
 import { MediaImage } from "@/components/ui/media-image";
+import { requireAdmin } from "@/lib/auth/session";
 import { getDocuments } from "@/lib/cms";
 import { documentAttachments, documentExpiry, formatDate, localized } from "@/lib/utils";
 import type { DocumentFile } from "@/lib/types";
@@ -28,6 +29,7 @@ export default async function AdminDocumentsPage({
 }: {
   searchParams: Promise<{ q?: string; page?: string }>;
 }) {
+  await requireAdmin();
   const t = await getTranslations("admin");
   const locale = await getLocale();
   const { q = "", page = "1" } = await searchParams;

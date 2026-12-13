@@ -13,7 +13,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const article = await getArticleBySlug(slug, true);
+  const article = await getArticleBySlug(slug, Boolean(await getAdminSession()));
   if (!article) return {};
   return {
     title: stripBrandSuffix(localized(article.seoTitle, locale)) || localized(article.title, locale),

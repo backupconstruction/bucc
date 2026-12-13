@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ProjectForm } from "../_form";
+import { requireAdmin } from "@/lib/auth/session";
 import { getCategories, getProjectById } from "@/lib/cms";
 
 export default async function EditProjectPage({
@@ -9,6 +10,7 @@ export default async function EditProjectPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireAdmin();
   const t = await getTranslations("admin");
   const { id } = await params;
   const [project, categories] = await Promise.all([getProjectById(id), getCategories("project")]);

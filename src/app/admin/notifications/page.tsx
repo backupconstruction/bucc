@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { requireAdmin } from "@/lib/auth/session";
 import { getExpiringDocuments } from "@/lib/cms";
 import { formatDate, localized } from "@/lib/utils";
 
 export default async function AdminNotificationsPage() {
+  await requireAdmin();
   const t = await getTranslations("admin");
   const locale = await getLocale();
   const notices = await getExpiringDocuments();

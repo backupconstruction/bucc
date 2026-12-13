@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { noticePath } from "@/lib/admin-notice";
-import { getAdminSession } from "@/lib/auth/session";
+import { requireAdmin } from "@/lib/auth/session";
 import {
   deleteArticle,
   deleteDocument,
@@ -17,11 +17,6 @@ import { fromDateInput, featuredImageUrlFrom, normalizeGalleryImages, readingTim
 import { sanitizeHtml } from "@/lib/sanitize";
 import { MAX_GALLERY_IMAGES } from "@/lib/validations";
 import type { ArticleInput, DocumentInput, ProjectInput, SiteSettings } from "@/lib/types";
-
-async function requireAdmin() {
-  const session = await getAdminSession();
-  if (!session) redirect("/admin/login");
-}
 
 async function fail(key: "allProjectFields" | "addAtLeastOneImage" | "filesRequired" | "expiryRequired" | "requiredFields") {
   const t = await getTranslations("admin");

@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { createHmac, timingSafeEqual } from "crypto";
 
 const COOKIE = "sip_admin";
@@ -43,6 +44,17 @@ export async function getAdminSession() {
   const token = jar.get(COOKIE)?.value;
   if (!token) return null;
   return decode(token);
+}
+
+/**
+ * Call this first in every admin page and action, before loading any data.
+ * The middleware only checks that a cookie exists, and the admin layout cannot
+ * stop a page from rendering its data, so neither is enough on its own.
+ */
+export async function requireAdmin() {
+  const session = await getAdminSession();
+  if (!session) redirect("/admin/login");
+  return session;
 }
 
 export async function createAdminSession(email: string) {

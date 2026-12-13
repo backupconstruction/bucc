@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { deleteArticleAction } from "@/app/admin/actions";
 import { ConfirmDelete } from "@/components/admin/confirm-delete";
 import { buttonClass, goldHoverClass } from "@/components/ui/button";
+import { requireAdmin } from "@/lib/auth/session";
 import { getArticles } from "@/lib/cms";
 import { MediaImage } from "@/components/ui/media-image";
 import { localized } from "@/lib/utils";
@@ -14,6 +15,7 @@ export default async function AdminArticlesPage({
 }: {
   searchParams: Promise<{ q?: string; page?: string }>;
 }) {
+  await requireAdmin();
   const t = await getTranslations("admin");
   const locale = await getLocale();
   const { q = "", page = "1" } = await searchParams;

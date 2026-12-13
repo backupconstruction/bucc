@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ArticleForm } from "../_form";
+import { requireAdmin } from "@/lib/auth/session";
 import { getArticleById, getCategories } from "@/lib/cms";
 
 export default async function EditArticlePage({
@@ -9,6 +10,7 @@ export default async function EditArticlePage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireAdmin();
   const t = await getTranslations("admin");
   const { id } = await params;
   const [article, categories] = await Promise.all([getArticleById(id), getCategories("article")]);
