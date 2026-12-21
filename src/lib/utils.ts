@@ -92,6 +92,12 @@ export const BRAND = {
   ar: "باك اب للمقاولات",
 };
 
+/**
+ * Homepage title for both locales. The client wants both company names in the
+ * Google result title, in this exact order, whichever language is served.
+ */
+export const HOME_TITLE = `${BRAND.en} | ${BRAND.ar}`;
+
 /** Replaces earlier spellings of the Arabic company name with the current one. */
 export function normalizeArabicBrand(value: string) {
   return value
