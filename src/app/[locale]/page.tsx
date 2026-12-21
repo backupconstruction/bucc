@@ -10,7 +10,7 @@ import {
   getSettings,
   getTestimonials,
 } from "@/lib/cms";
-import { localized, openGraphBase } from "@/lib/utils";
+import { HOME_TITLE, localized, openGraphBase } from "@/lib/utils";
 
 export async function generateMetadata({
   params,
@@ -21,7 +21,7 @@ export async function generateMetadata({
   const settings = await getSettings();
   const t = await getTranslations({ locale, namespace: "meta" });
   const isArabic = locale === "ar";
-  const title = isArabic ? t("homeTitle") : settings.companyName.en;
+  const title = HOME_TITLE;
   const description = isArabic
     ? t("homeDescription")
     : localized(settings.about, locale) || localized(settings.tagline, locale);
